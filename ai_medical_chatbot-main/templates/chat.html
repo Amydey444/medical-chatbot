@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical ProBot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>🧠 History</h2>
+        <button type="button" onclick="newChat()">+ New Chat</button>
+        <button type="button" onclick="logout()">Logout</button>
+        <div id="history"></div>
+    </div>
+
+    <div class="chat-area">
+
+        <div class="header">
+            <h1>Welcome to Medical ProBot 🩺</h1>
+            <p>Upload your image and ask your medical query</p>
+        </div>
+
+        <div class="upload-box" onclick="document.getElementById('imageInput').click()">
+            <div>📤 Click to Upload Image</div>
+            <input type="file" id="imageInput" hidden onchange="previewImage(event)">
+            <img id="preview" style="display:none;">
+        </div>
+
+        <div class="suggestions">
+            <button type="button" onclick="fillQuestion('What is this skin infection?')">Skin infection?</button>
+            <button type="button" onclick="fillQuestion('Is this rash serious?')">Rash serious?</button>
+            <button type="button" onclick="fillQuestion('What treatment should I take?')">Treatment?</button>
+            <button type="button" onclick="fillQuestion('Should I consult a doctor?')">Consult doctor?</button>
+            <button type="button" onclick="fillQuestion('What do you observe in this image?')">Observations?</button>
+            <button type="button" onclick="fillQuestion('What precautions should I take?')">Precautions?</button>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="input-area">
+            <div style="display:flex; gap:10px; align-items:center;">
+                <input type="text" id="query" placeholder="Ask your question..." style="flex:1;">
+                <button type="button" id="voiceBtn" onclick="startVoiceInput()">🎤 Speak</button>
+            </div>
+
+            <textarea id="symptoms" placeholder="Symptoms (optional)"></textarea>
+
+            <button type="button" onclick="sendQuery()">Ask AI</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
